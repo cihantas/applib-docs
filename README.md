@@ -1,36 +1,62 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AppLib Documentation
+
+Documentation site for AppLib built with Next.js and MDX.
+
+## Features
+
+- **GitHub Integration**: Automatically fetches docs from `cihantas/applib` GitHub repository
+- **Local Fallback**: Falls back to local files if GitHub is unavailable
+- **Dynamic Routing**: Handles nested documentation structure
+- **Search**: Integrated Pagefind search functionality
+- **Nested Navigation**: Collapsible sidebar with nested doc structure
 
 ## Getting Started
 
-First, run the development server:
+### Development
 
 ```bash
+# Copy docs from local applib directory (optional, GitHub is primary source)
+npm run copy-docs
+
+# Start development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+
+# Or copy docs and start in one command
+npm run dev:with-docs
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/docs](http://localhost:3000/docs) to view the documentation.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Building
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+# Copy docs and build
+npm run build:with-docs
 
-## Learn More
+# Or build without copying (will use GitHub)
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## How It Works
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. **Content Source**: The docs system fetches content from GitHub (`cihantas/applib` repo) first
+2. **Fallback**: If GitHub is unavailable, it falls back to local files in `content/docs/`
+3. **Navigation**: The sidebar navigation is built from local files (run `npm run copy-docs` to update)
+4. **Caching**: GitHub content is cached for 1 hour to improve performance
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Configuration
 
-## Deploy on Vercel
+You can override the GitHub repository and branch using environment variables:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+GITHUB_REPO=cihantas/applib
+GITHUB_BRANCH=main
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Scripts
+
+- `npm run copy-docs` - Copy markdown files from `../applib/docs` to `content/docs`
+- `npm run dev` - Start development server
+- `npm run dev:with-docs` - Copy docs and start dev server
+- `npm run build` - Build for production
+- `npm run build:with-docs` - Copy docs and build
