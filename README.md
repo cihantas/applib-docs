@@ -2,9 +2,6 @@
 
 Documentation site for AppLib built with Next.js and MDX.
 
-> [!WARNING]
-> **This project is experimental and in alpha.** I'm actively building and iterating on AppLib, so expect things to change—sometimes quickly. If you run into rough edges or missing features, know that I'm working on it. Things should improve rapidly as development continues.
-
 ## Features
 
 - **GitHub Integration**: Automatically fetches docs from `cihantas/applib` GitHub repository
