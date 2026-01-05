@@ -4,7 +4,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 
 export const metadata: Metadata = {
   title: "AppLib Documentation",
-  description: "Documentation for AppLib - A Snow Leopard-inspired UI component library",
+  description: "Documentation for AppLib - A native application framework for Linux",
 };
 
 export default function RootLayout({
